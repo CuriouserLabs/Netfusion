@@ -1,5 +1,6 @@
 name: Release
-# Push a tag such as v0.1.0 to build and publish a GitHub Release.
+# Push a tag such as v0.1.0, or run this workflow by hand with a tag name,
+# to build and publish a GitHub Release.
 # NetFusion is Linux-only (NetworkManager, netlink, /proc, nftables), so the
 # release artifacts are a .deb and a tar.gz for Linux x86_64. There is no
 # Windows build because the app cannot work there.
@@ -7,6 +8,10 @@ on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to create (for example v0.1.0)"
+        required: true
 permissions:
   contents: write
 jobs:
@@ -31,12 +36,8 @@ jobs:
       - name: Checksums
         run: cd dist && sha256sum * > SHA256SUMS
       - uses: softprops/action-gh-release@v2
-        if: startsWith(github.ref, 'refs/tags/')
         with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          target_commitish: ${{ github.sha }}
           files: dist/*
           generate_release_notes: true
-      - uses: actions/upload-artifact@v4
-        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
-        with:
-          name: netfusion-linux
-          path: dist/*
