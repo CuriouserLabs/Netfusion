@@ -1,0 +1,27 @@
+[package]
+name = "netfusion-integration-tests"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Cross-crate integration tests for NetFusion"
+autotests = false
+
+[[test]]
+name = "pipeline"
+path = "pipeline.rs"
+
+[[test]]
+name = "security"
+path = "security.rs"
+
+[dev-dependencies]
+netfusion-core.workspace = true
+netfusion-network.workspace = true
+netfusion-wifi.workspace = true
+netfusion-routing.workspace = true
+netfusion-storage.workspace = true
+netfusion-ui.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tempfile.workspace = true

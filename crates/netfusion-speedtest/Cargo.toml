@@ -1,0 +1,19 @@
+[package]
+name = "netfusion-speedtest"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Interface-bound speed tests (download, upload, latency, jitter, loss)"
+
+[dependencies]
+netfusion-core.workspace = true
+netfusion-network.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+tokio.workspace = true
+reqwest.workspace = true
+futures-util.workspace = true
+bytes = "1"
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }

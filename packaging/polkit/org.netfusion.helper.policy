@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>NetFusion</vendor>
+  <vendor_url>https://github.com/netfusion</vendor_url>
+
+  <!-- pkexec maps /usr/libexec/netfusion-helper to this action through the exec.path annotation.
+       The helper only accepts typed routing plans (see docs/ARCHITECTURE.md); it cannot run arbitrary commands. -->
+  <action id="org.netfusion.helper.apply">
+    <description>Change how NetFusion routes your network traffic</description>
+    <message>Authentication is required to change network routing</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/netfusion-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.allow_gui">true</annotate>
+  </action>
+</policyconfig>

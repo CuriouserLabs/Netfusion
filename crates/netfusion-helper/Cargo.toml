@@ -1,0 +1,16 @@
+[package]
+name = "netfusion-helper"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Minimal privileged helper executed through PolicyKit (pkexec) for routing changes"
+
+[dependencies]
+netfusion-routing.workspace = true
+serde_json.workspace = true
+libc.workspace = true
+serde.workspace = true
+
+[[bin]]
+name = "netfusion-helper"
+path = "src/main.rs"

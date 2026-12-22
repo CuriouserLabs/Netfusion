@@ -1,0 +1,12 @@
+[package]
+name = "netfusion-monitor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Per-process TCP traffic accounting via netlink sock_diag and /proc attribution"
+
+[dependencies]
+netfusion-core.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+libc.workspace = true

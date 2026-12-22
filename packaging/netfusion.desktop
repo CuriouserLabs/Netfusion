@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=NetFusion
+GenericName=Network Manager
+Comment=Use several internet connections at once, with live monitoring
+Exec=netfusion
+Icon=netfusion
+Terminal=false
+Categories=Network;Monitor;System;
+Keywords=network;wifi;wi-fi;bandwidth;load balancing;failover;speed test;
+StartupNotify=true
+StartupWMClass=netfusion
+Actions=Demo;
+
+[Desktop Action Demo]
+Name=Demo mode (simulated data)
+Exec=netfusion --demo

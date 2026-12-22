@@ -1,0 +1,19 @@
+// OPTIONAL — NOT installed by the package.
+//
+// Automatic failover re-applies routes when a link dies. With the default policy
+// (auth_admin_keep) PolicyKit asks for the administrator password again when its
+// short-lived authorisation expires, which defeats unattended failover.
+//
+// If you accept the trade-off, copy this file to /etc/polkit-1/rules.d/50-netfusion-failover.rules
+// to let members of the group "netdev" run the NetFusion helper without a password.
+//
+// Trade-off: any process running as a member of that group can then change NetFusion's routing
+// tables and nftables table (and nothing else — the helper validates every operation). Do not
+// enable this on shared or multi-user machines.
+polkit.addRule(function (action, subject) {
+    if (action.id == "org.netfusion.helper.apply" &&
+        subject.active && subject.local &&
+        subject.isInGroup("netdev")) {
+        return polkit.Result.YES;
+    }
+});

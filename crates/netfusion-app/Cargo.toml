@@ -1,0 +1,28 @@
+[package]
+name = "netfusion-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "NetFusion desktop application (binary: netfusion)"
+
+[[bin]]
+name = "netfusion"
+path = "src/main.rs"
+
+[dependencies]
+netfusion-core.workspace = true
+netfusion-network.workspace = true
+netfusion-wifi.workspace = true
+netfusion-monitor.workspace = true
+netfusion-routing.workspace = true
+netfusion-speedtest.workspace = true
+netfusion-storage.workspace = true
+netfusion-ui.workspace = true
+tokio.workspace = true
+eframe.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+zbus.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

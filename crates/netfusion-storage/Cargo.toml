@@ -1,0 +1,16 @@
+[package]
+name = "netfusion-storage"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "SQLite persistence for bandwidth history, health events and speed tests"
+
+[dependencies]
+netfusion-core.workspace = true
+thiserror.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

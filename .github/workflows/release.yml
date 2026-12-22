@@ -1,0 +1,42 @@
+name: Release
+# Push a tag such as v0.1.0 to build and publish a GitHub Release.
+# NetFusion is Linux-only (NetworkManager, netlink, /proc, nftables), so the
+# release artifacts are a .deb and a tar.gz for Linux x86_64. There is no
+# Windows build because the app cannot work there.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: System libraries
+        run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libwayland-dev libgl1-mesa-dev pkg-config
+      - run: cargo test --workspace
+      - run: cargo build --release -p netfusion-app -p netfusion-helper
+      - run: bash packaging/build-deb.sh
+      - name: Tarball
+        run: |
+          VER=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
+          mkdir -p out/netfusion-$VER
+          cp target/release/netfusion target/release/netfusion-helper README.md LICENSE out/netfusion-$VER/
+          cp -r docs packaging out/netfusion-$VER/
+          tar -C out -czf dist/netfusion-$VER-linux-x86_64.tar.gz netfusion-$VER
+      - name: Checksums
+        run: cd dist && sha256sum * > SHA256SUMS
+      - uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: dist/*
+          generate_release_notes: true
+      - uses: actions/upload-artifact@v4
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        with:
+          name: netfusion-linux
+          path: dist/*

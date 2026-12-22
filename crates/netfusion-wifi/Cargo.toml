@@ -1,0 +1,17 @@
+[package]
+name = "netfusion-wifi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "NetworkManager (D-Bus) Wi-Fi management with a mockable provider trait"
+
+[dependencies]
+netfusion-core.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+async-trait.workspace = true
+zbus.workspace = true
+tokio.workspace = true
+serde.workspace = true
+zeroize.workspace = true
+futures-util.workspace = true

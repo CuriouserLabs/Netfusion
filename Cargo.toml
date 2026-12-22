@@ -1,0 +1,57 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/netfusion-app",
+    "crates/netfusion-ui",
+    "crates/netfusion-core",
+    "crates/netfusion-network",
+    "crates/netfusion-wifi",
+    "crates/netfusion-monitor",
+    "crates/netfusion-routing",
+    "crates/netfusion-speedtest",
+    "crates/netfusion-storage",
+    "crates/netfusion-helper",
+    "tests",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["NetFusion contributors"]
+rust-version = "1.95"
+
+[workspace.dependencies]
+# internal
+netfusion-core = { path = "crates/netfusion-core" }
+netfusion-network = { path = "crates/netfusion-network" }
+netfusion-wifi = { path = "crates/netfusion-wifi" }
+netfusion-monitor = { path = "crates/netfusion-monitor" }
+netfusion-routing = { path = "crates/netfusion-routing" }
+netfusion-speedtest = { path = "crates/netfusion-speedtest" }
+netfusion-storage = { path = "crates/netfusion-storage" }
+netfusion-ui = { path = "crates/netfusion-ui" }
+
+# external
+anyhow = "1"
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "net", "io-util", "fs", "process"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+async-trait = "0.1"
+zbus = { version = "6", default-features = false, features = ["tokio", "proxy", "tokio-multithread"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
+socket2 = { version = "0.6", features = ["all"] }
+libc = "0.2"
+if-addrs = "0.15"
+dirs = "7"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+zeroize = "1"
+reqwest = { version = "0.13", features = ["stream"] }
+futures-util = "0.3"
+eframe = "0.38"
+egui_plot = "0.39"
+tempfile = "3"

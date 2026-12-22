@@ -1,0 +1,17 @@
+[package]
+name = "netfusion-network"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Adapter discovery, kernel counters, throughput and per-interface health probes"
+
+[dependencies]
+netfusion-core.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+socket2.workspace = true
+if-addrs.workspace = true
+libc.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
